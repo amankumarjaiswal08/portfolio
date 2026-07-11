@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import stego from "../assets/steganography.png";
 import portfolio from "../assets/portfolio.png";
 
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaDownload } from "react-icons/fa";
 
 const projects = [
   {
@@ -12,7 +12,8 @@ const projects = [
       "A C++ application that securely hides and extracts secret messages inside PNG images using the Least Significant Bit (LSB) algorithm.",
     tech: ["C++", "CMake", "stb_image"],
     github: "https://github.com/amankumarjaiswal08/Image-Steganography-CPP",
-    live: "",
+    download:
+      "https://github.com/amankumarjaiswal08/Image-Steganography-CPP/releases/latest",
   },
 
   {
@@ -21,8 +22,11 @@ const projects = [
     description:
       "A modern responsive portfolio built with React, Tailwind CSS and Framer Motion featuring projects, skills, education, experience and contact form.",
     tech: ["React", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/amankumarjaiswal08",
-    live: "",
+    github: "https://github.com/amankumarjaiswal08/portfolio",
+    live: "https://portfolio-opal-five-76.vercel.app/",
+    // Deployment ke baad yahan apna Vercel URL daal dena.
+    // Example:
+    // live: "https://portfolio.vercel.app"
   },
 ];
 
@@ -112,7 +116,7 @@ function Projects({ darkMode }) {
                   ))}
                 </div>
 
-                <div className="flex gap-4 mt-8">
+                <div className="flex gap-4 mt-8 flex-wrap">
                   <a
                     href={project.github}
                     target="_blank"
@@ -123,7 +127,17 @@ function Projects({ darkMode }) {
                     GitHub
                   </a>
 
-                  {project.live ? (
+                  {project.download ? (
+                    <a
+                      href={project.download}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 border border-cyan-500 px-6 py-3 rounded-full text-cyan-500 hover:bg-cyan-500 hover:text-white transition"
+                    >
+                      <FaDownload />
+                      Download EXE
+                    </a>
+                  ) : project.live ? (
                     <a
                       href={project.live}
                       target="_blank"
