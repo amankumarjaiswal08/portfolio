@@ -22,18 +22,31 @@ function App() {
       }
     >
       {/* Fixed Navbar */}
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <div className="fixed top-4 left-0 right-0 z-50 flex justify-center">
+        <Navbar
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+        />
+      </div>
 
-      {/* All page content starts below the navbar */}
-      <main className="pt-28">
+      {/* Page Content */}
+      <main className="pt-20">
         <Hero darkMode={darkMode} />
+
         <About darkMode={darkMode} />
+
         <Skills darkMode={darkMode} />
+
         <Projects darkMode={darkMode} />
+
         <Education darkMode={darkMode} />
+
         <Experience darkMode={darkMode} />
+
         <Certifications darkMode={darkMode} />
+
         <Contact darkMode={darkMode} />
+
         <Footer darkMode={darkMode} />
       </main>
     </div>
